@@ -260,7 +260,7 @@ body[data-skin="retro"] .hero{display:block;min-height:0!important;background:#1
   box-shadow:0 0 0 2px var(--rt-frame),4px 4px 0 2px #08111D}
 body[data-skin="retro"] .hero canvas,body[data-skin="retro"] .hero .slug{display:none}
 body[data-skin="retro"] .hero::before{content:"";display:block;aspect-ratio:392/224;border-bottom:4px solid #1A1410;
-  background:url(game/slug-idle.png) 70% 92%/23.5% auto no-repeat,url(game/scene-outdoor-wide.png) center/cover;
+  background:url(slug-idle.png) 70% 92%/23.5% auto no-repeat,url(scene-outdoor-wide.png) center/cover;
   image-rendering:pixelated;animation:rt-slug-idle 1.4s steps(1) infinite}
 @keyframes rt-slug-idle{0%,100%{background-position:70% 92%,center}50%{background-position:70% 90%,center}}
 body[data-skin="retro"] .hero .in{padding:16px 18px 20px;gap:8px}
@@ -269,19 +269,19 @@ body[data-skin="retro"] .hero h1 span{color:#F2C230}
 body[data-skin="retro"] .hero p{color:#C9D4E2;font-size:16px;line-height:1.5}
 
 body[data-skin="retro"] .sheet{background:#172338;color:#EEF2F7;box-shadow:0 8px 0 #08111D;padding:12px 14px 16px;
-  border:16px solid transparent;border-image:url(game/frame-9slice.png) 8 fill/16px stretch;image-rendering:pixelated}
+  border:16px solid transparent;border-image:url(frame-9slice.png) 8 fill/16px stretch;image-rendering:pixelated}
 body[data-skin="retro"] .sheet p{color:#EEF2F7;font-size:16px;line-height:1.5}
 body[data-skin="retro"] .sheet .muted{color:#C9D4E2}
 body[data-skin="retro"] .scene-strip{height:64px;flex:none;margin:-12px -14px 0;border-bottom:4px solid #1A1410;
   background:center/cover no-repeat;image-rendering:pixelated}
-body[data-skin="retro"] .scene-strip.outdoor{background-image:url(game/scene-outdoor-strip.png)}
-body[data-skin="retro"] .scene-strip.indoor{background-image:url(game/scene-indoor-strip.png)}
+body[data-skin="retro"] .scene-strip.outdoor{background-image:url(scene-outdoor-strip.png)}
+body[data-skin="retro"] .scene-strip.indoor{background-image:url(scene-indoor-strip.png)}
 body[data-skin="retro"] .opt{background:#1C2A42;box-shadow:0 0 0 2px #34496B;min-height:52px;padding:12px 14px 12px 30px;color:#EEF2F7}
 body[data-skin="retro"] .opt .s{color:#C9D4E2}
 body[data-skin="retro"] .opt .tag{color:#FF9A86;font:600 15px var(--font-sans);letter-spacing:0}
 body[data-skin="retro"] .opt:hover,body[data-skin="retro"] .opt:focus-visible,body[data-skin="retro"] .opt:active{box-shadow:0 0 0 2px #F2C230;outline:0}
 body[data-skin="retro"] .opt:hover::before,body[data-skin="retro"] .opt:focus-visible::before,body[data-skin="retro"] .opt:active::before{
-  content:"";left:10px;top:50%;width:11px;height:17px;transform:translateY(-50%);background:url(game/cursor.png) 0 0/11px 17px;image-rendering:pixelated}
+  content:"";left:10px;top:50%;width:11px;height:17px;transform:translateY(-50%);background:url(cursor.png) 0 0/11px 17px;image-rendering:pixelated}
 body[data-skin="retro"] .opt[aria-disabled="true"]:hover,body[data-skin="retro"] .opt[aria-disabled="true"]:focus-visible{box-shadow:0 0 0 2px #34496B}
 body[data-skin="retro"] .opt[aria-disabled="true"]::before{display:none}
 
@@ -294,9 +294,9 @@ body[data-skin="retro"] .dock button .pxi{width:32px;height:32px;display:block;i
 body[data-skin="retro"] .opt[aria-disabled="true"]{opacity:1;background:#121C2E;box-shadow:none;outline:2px dashed #34496B;outline-offset:-2px}
 body[data-skin="retro"] .opt[aria-disabled="true"] .t,body[data-skin="retro"] .opt[aria-disabled="true"] .s{color:#A7B6C9}
 /* more event scenes: library/classroom, downtown Santa Cruz, beach/boardwalk */
-body[data-skin="retro"] .scene-strip.library{background-image:url(game/scene-library-strip.png)}
-body[data-skin="retro"] .scene-strip.downtown{background-image:url(game/scene-downtown-strip.png)}
-body[data-skin="retro"] .scene-strip.beach{background-image:url(game/scene-beach-strip.png)}
+body[data-skin="retro"] .scene-strip.library{background-image:url(scene-library-strip.png)}
+body[data-skin="retro"] .scene-strip.downtown{background-image:url(scene-downtown-strip.png)}
+body[data-skin="retro"] .scene-strip.beach{background-image:url(scene-beach-strip.png)}
 /* long location lines read better in the plain font; the pixel font stays for short tags */
 body[data-skin="retro"] .sheet .where.long{font:600 13px/1.4 var(--font-sans);letter-spacing:.02em}
 /* build-your-slug avatar: stacked 46x48 pixel layers */
@@ -314,7 +314,7 @@ body[data-skin="retro"] .ava.has-slug small{font-size:11px}
 /* slug maker scroll wheels: ◄ value ► (pixel cursor arrows, 48px tap targets) */
 body[data-skin="retro"] .wheel{display:flex;align-items:stretch;margin-top:4px;box-shadow:0 0 0 2px #34496B;background:#1C2A42;max-width:280px}
 body[data-skin="retro"] .wbtn{all:unset;box-sizing:border-box;cursor:pointer;width:48px;min-height:48px;flex:none;
-  background:url(game/cursor.png) center/11px 17px no-repeat;image-rendering:pixelated}
+  background:url(cursor.png) center/11px 17px no-repeat;image-rendering:pixelated}
 body[data-skin="retro"] .wbtn.prev{transform:scaleX(-1)}
 body[data-skin="retro"] .wbtn:hover,body[data-skin="retro"] .wbtn:focus-visible{background-color:#26385A;outline:2px solid #F2C230;outline-offset:-2px}
 body[data-skin="retro"] .wv{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;font:600 16px/1.2 var(--font-sans);color:#EEF2F7;text-align:center}
@@ -331,7 +331,7 @@ body[data-skin="retro"]{--rt-card:#172338;--rt-choice:#1C2A42;--rt-ring:#34496B}
 /* .tt is only a style scope now: no extra frame or padding around the page */
 body[data-skin="retro"] .tt{box-shadow:none;background:none;padding:0;margin-inline:0;gap:14px}
 /* player card: wood frame, flat contents */
-body[data-skin="retro"] .hudframe{border:12px solid transparent;border-image:url(game/frame-9slice.png) 8 fill/12px stretch;image-rendering:pixelated;
+body[data-skin="retro"] .hudframe{border:12px solid transparent;border-image:url(frame-9slice.png) 8 fill/12px stretch;image-rendering:pixelated;
   background:var(--rt-card);display:flex;flex-direction:column;gap:12px;padding:4px 2px 2px}
 body[data-skin="retro"] .hudframe .who,body[data-skin="retro"] .hudframe .prog{background:none;box-shadow:none;border:0;padding:0}
 body[data-skin="retro"] .hudframe .gauges .g{background:#0F1A2C;box-shadow:none;border:0}
@@ -515,15 +515,15 @@ body[data-skin="retro"] .tfx .fxc{overflow-wrap:normal;flex-wrap:wrap;column-gap
 body[data-skin="retro"] .tile[aria-disabled="true"]{opacity:1;background:#121C2E;border-style:dashed}
 body[data-skin="retro"] .tile[aria-disabled="true"] .tn{color:var(--c-muted)}
 /* graduation score: the one framed card on the summary */
-body[data-skin="retro"] .panel:has(.sc){border:12px solid transparent;border-image:url(game/frame-9slice.png) 8 fill/12px stretch;image-rendering:pixelated;background:var(--c-card)}
+body[data-skin="retro"] .panel:has(.sc){border:12px solid transparent;border-image:url(frame-9slice.png) 8 fill/12px stretch;image-rendering:pixelated;background:var(--c-card)}
 /* hero scene: 20% shorter (sky cropped, ground kept). The slug (::before, 46x40 sprite at 2 scene px) crawls
    across in 60s; the pixel slime trail (::after, game/slime-trail.png) is uncovered behind it with clip-path.
    Both start 17s in, so the slug is already on screen with a trail when the page opens. */
 body[data-skin="retro"] .hero::before{aspect-ratio:392/179;
-  background:url(game/slug-idle.png) -31% 88.4%/23.5% auto no-repeat,url(game/scene-outdoor-wide.png) center bottom/cover no-repeat;
+  background:url(slug-idle.png) -31% 88.4%/23.5% auto no-repeat,url(scene-outdoor-wide.png) center bottom/cover no-repeat;
   animation:rt-crawl 60s linear -17s infinite}
 body[data-skin="retro"] .hero::after{content:"";position:absolute;left:0;top:0;width:100%;aspect-ratio:392/179;pointer-events:none;
-  background:url(game/slime-trail.png) 0 0/100% 100% no-repeat;image-rendering:pixelated;
+  background:url(slime-trail.png) 0 0/100% 100% no-repeat;image-rendering:pixelated;
   clip-path:inset(0 100% 0 0);animation:rt-slime 60s linear -17s infinite}
 @keyframes rt-crawl{0%{background-position:-31% 88.4%,center bottom}16%{background-position:-2.6% 88.4%,center bottom}
   92%,100%{background-position:131% 88.4%,center bottom}}
