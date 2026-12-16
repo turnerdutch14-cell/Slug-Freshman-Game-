@@ -1,0 +1,713 @@
+/* Slugonomics shared theme
+   Layer 1 (base): colors, type and spacing used by every page.
+   Layer 2 (game): extra tokens for the three games, switched on with <body data-layer="game">.
+   Pages map their own old variable names onto these tokens, so change values here, not in each page. */
+
+/* ---------- Layer 1: base ---------- */
+:root{
+  /* color: white page, ink text, kelp green accent, slug gold for small fun moments */
+  --c-page:#FFFFFF;
+  --c-surface:#FFFFFF;
+  --c-sunk:#EEF2F0;          /* neutral tracks and wells only, never a card background */
+  --c-ink:#1A2421;
+  --c-text:#2E3A36;
+  --c-muted:#5F6B67;         /* 5.5:1 on white */
+  --c-line:#DCE2DF;
+  --c-rule:#1A2421;          /* the strong 2px rule above tables and lists */
+  --c-accent:#2F6B4F;        /* kelp green: links, primary buttons */
+  --c-accent-ink:#FFFFFF;
+  --c-slug:#F2BE1A;          /* slug gold: the slug, progress, small highlights */
+  --c-slug-ink:#231B00;
+  --c-slug-deep:#9A7300;
+  --c-good:#2F6B4F;
+  --c-warn:#8A5A00;
+  --c-bad:#B23A26;
+  --c-band:#15201D;          /* the one dark band (simulators) */
+  --c-band-2:#1E2C28;
+  --c-band-text:#E4ECE8;
+  --c-band-muted:#A9B8B2;
+  --c-focus:#2F6B4F;
+
+  /* type: one family. IBM Plex Sans has a Korean sibling; Chinese falls back to the system's best face */
+  --font-sans:'IBM Plex Sans','IBM Plex Sans KR','Apple SD Gothic Neo','Noto Sans KR','PingFang SC','Hiragino Sans GB','Noto Sans SC','Microsoft YaHei',system-ui,-apple-system,'Segoe UI',sans-serif;
+  --font-display:var(--font-sans);
+  --font-num:var(--font-sans);
+  --fs-body:1.0625rem;
+  --fs-small:.9rem;
+  --fs-lead:1.2rem;
+  --fs-h3:1.25rem;
+  --fs-h2:clamp(1.8rem,3.2vw,2.5rem);
+  --fs-h1:clamp(2.5rem,5.6vw,4.4rem);
+  --lh-body:1.65;
+  --lh-head:1.08;
+  --w-head:600;
+  --track-head:-.022em;
+
+  /* spacing and shape */
+  --sp-1:4px;--sp-2:8px;--sp-3:12px;--sp-4:16px;--sp-5:24px;--sp-6:32px;--sp-7:48px;--sp-8:72px;--sp-9:96px;
+  --radius-s:4px;--radius-m:6px;--radius-l:10px;
+  --measure:62ch;
+  --note-col:220px;          /* the field-guide margin column */
+  color-scheme:light;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --c-page:#0F1715;--c-surface:#15201D;--c-sunk:#1C2925;--c-ink:#EAF0ED;--c-text:#D2DCD8;--c-muted:#97A5A0;--c-line:#2A3833;--c-rule:#EAF0ED;
+  --c-accent:#7BC39C;--c-accent-ink:#0B1A13;--c-slug:#F4C94A;--c-slug-ink:#221A00;--c-slug-deep:#F4C94A;
+  --c-good:#7BC39C;--c-warn:#F0BC57;--c-bad:#F1907F;--c-band:#0A1210;--c-band-2:#15201D;--c-focus:#7BC39C;color-scheme:dark}}
+:root[data-theme="dark"]{
+  --c-page:#0F1715;--c-surface:#15201D;--c-sunk:#1C2925;--c-ink:#EAF0ED;--c-text:#D2DCD8;--c-muted:#97A5A0;--c-line:#2A3833;--c-rule:#EAF0ED;
+  --c-accent:#7BC39C;--c-accent-ink:#0B1A13;--c-slug:#F4C94A;--c-slug-ink:#221A00;--c-slug-deep:#F4C94A;
+  --c-good:#7BC39C;--c-warn:#F0BC57;--c-bad:#F1907F;--c-band:#0A1210;--c-band-2:#15201D;--c-focus:#7BC39C;color-scheme:dark}
+
+/* Korean and Chinese: keep words whole, no negative tracking, looser lines */
+:root:lang(ko),:root:lang(zh-CN),:root:lang(zh){--track-head:0;--lh-head:1.24;--lh-body:1.8}
+:root:lang(ko) body{word-break:keep-all;overflow-wrap:anywhere}
+
+/* ---------- Layer 2: game (only on pages with data-layer="game") ---------- */
+[data-layer="game"]{
+  --g-bg:#0E1A2B;
+  --g-panel:#16263C;
+  --g-panel-2:#1D3150;
+  --g-frame:#2C4466;
+  --g-text:#E8EEF6;
+  --g-muted:#A7B6C9;
+  --g-gold:#F5C518;
+  --g-hp:#E2574C;--g-joy:#F5C518;--g-stress:#4CBF7F;--g-soc:#4CBF7F;--g-gpa:#7FB2F0;
+  --g-good:#5FD39A;--g-bad:#FF8A78;
+  --g-label-font:var(--font-sans);   /* game chrome labels; set after the game style is chosen */
+  --g-step:4px;                       /* chrome grid unit */
+}
+
+/* ---------- Layer 2b: tabletop game chrome ----------
+   The play screen is a game table. Months are cards dealt onto it, stats are tokens,
+   progress is a board track, buttons press down like game pieces.
+   Text on cards stays in the plain body font at full size; color is only edges, pips and tokens. */
+[data-layer="game"]{
+  --tt-table:#14263D;        /* the table */
+  --tt-table-2:#1B3150;
+  --tt-card:#FFFFFF;         /* cards are plain white card stock */
+  --tt-card-ink:#16202B;
+  --tt-card-muted:#556270;
+  --tt-card-line:#DDE3EA;
+  --tt-edge:#B9C4D0;         /* the visible card-stack edge */
+  --tt-gold:#F5C518;
+  --tt-good:#24945F;--tt-bad:#C9472E;--tt-big:#B88A00;
+}
+.tt{background:var(--tt-table);background-image:radial-gradient(ellipse at 50% 0,var(--tt-table-2),transparent 70%);
+  border-radius:22px;padding:14px;display:flex;flex-direction:column;gap:14px;color:var(--tt-card-ink);font-family:var(--font-sans)}
+.tt .who,.tt .prog,.tt .mcard{background:var(--tt-card);color:var(--tt-card-ink);border:0;border-radius:14px;
+  box-shadow:0 2px 0 var(--tt-edge),0 4px 0 #8C9AAA,0 10px 18px -8px rgba(0,0,0,.55)}
+.tt .who h1{color:var(--tt-card-ink)}
+.tt .who .sub,.tt .prog .pt{color:var(--tt-card-muted)}
+.tt .cash b{font-family:var(--font-sans);font-weight:700;font-variant-numeric:tabular-nums;color:var(--tt-card-ink)}
+.tt .cash span{text-transform:none;letter-spacing:0;font-size:12px;font-weight:600}
+/* stat tokens: round chips with a colored ring, the number in the middle */
+.tt .gauges .g{background:var(--tt-card);color:var(--tt-card-ink);border:0;border-radius:14px;box-shadow:0 2px 0 var(--tt-edge);text-align:center}
+.tt .gauges .g .top{flex-direction:column;align-items:center;gap:2px}
+.tt .gauges .g .top b{order:-1;display:grid;place-items:center;width:46px;height:46px;border-radius:50%;
+  background:var(--tt-card);box-shadow:inset 0 0 0 5px var(--c),0 2px 0 var(--tt-edge);font:700 15px/1 var(--font-sans);font-variant-numeric:tabular-nums;color:var(--tt-card-ink)}
+.tt .gauges .ge{display:none}
+.tt .gauges .gl,.tt .gauges .gs{font-size:13px;font-weight:600;color:var(--tt-card-muted)}
+/* board track: 48 squares, current square holds the gold piece */
+.tt .ticks{gap:3px}
+.tt .ticks i{height:12px;border-radius:3px;background:#E6EBF1;box-shadow:inset 0 -2px 0 #CBD4DE}
+.tt .ticks i.done{background:#5D7FA6;box-shadow:inset 0 -2px 0 #3F5F85}
+.tt .ticks i.cur{background:var(--tt-gold);box-shadow:inset 0 -2px 0 #B88A00,0 0 0 2px var(--tt-card),0 0 0 4px var(--tt-gold)}
+/* pressable game buttons */
+.tt .nb,.tt .more{background:var(--tt-gold);color:#231B00;border:0;border-radius:10px;box-shadow:0 3px 0 #A57C00;font-weight:700;padding:8px 14px}
+.tt .nb:active,.tt .more:active{transform:translateY(2px);box-shadow:0 1px 0 #A57C00}
+.tt .pips{color:#C9D6E6}
+/* month cards */
+.tt .diary{gap:16px}
+.mcard{position:relative;padding:16px 18px 14px 78px;min-height:96px}
+.mcard .ci{position:absolute;left:14px;top:14px;width:50px;text-align:center;border-right:1px solid var(--tt-card-line);padding-right:12px}
+.mcard .ci b{display:block;font:700 20px/1 var(--font-sans);color:var(--tt-card-ink)}
+.mcard .ci small{display:block;font-size:12px;color:var(--tt-card-muted);margin-top:4px;font-variant-numeric:tabular-nums}
+.mcard .tag{display:inline-flex;align-items:center;gap:6px;font-size:13px;font-weight:700;color:var(--tt-card-muted);margin:0 0 4px}
+.mcard .tag::before{content:"";width:10px;height:10px;border-radius:50%;background:var(--tt-edge)}
+.mcard .tag.k-good::before{background:var(--tt-good)}.mcard .tag.k-bad::before{background:var(--tt-bad)}.mcard .tag.k-big::before{background:var(--tt-gold);box-shadow:0 0 0 2px var(--tt-big)}
+.mcard .hl{font:600 17px/1.45 var(--font-sans);color:var(--tt-card-ink);margin:0;max-width:60ch}
+.mcard .price{position:absolute;right:14px;top:-10px;background:var(--tt-card);border:2px solid var(--tt-card-ink);border-radius:8px;padding:2px 9px;
+  font:700 15px/1.4 var(--font-sans);font-variant-numeric:tabular-nums;color:var(--tt-card-ink);transform:rotate(2deg)}
+.mcard details{margin-top:10px;border-top:1px dashed var(--tt-card-line);padding-top:8px}
+.mcard summary{cursor:pointer;font-size:14px;font-weight:600;color:var(--tt-card-muted);padding:6px 0;list-style-position:inside}
+.mcard summary:focus-visible{outline:3px solid var(--tt-gold);outline-offset:2px;border-radius:4px}
+.mcard details ul{list-style:none;margin:4px 0 0;padding:0;display:flex;flex-direction:column}
+.mcard details li{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:12px;padding:7px 0;border-bottom:1px solid var(--tt-card-line);font-size:15.5px;line-height:1.45;color:var(--tt-card-ink)}
+.mcard details li:last-child{border-bottom:0}
+.mcard details li b{font-weight:600;font-variant-numeric:tabular-nums;white-space:nowrap}
+.mcard.quiet{min-height:0;padding-block:12px;opacity:.85}.mcard.quiet .ci{top:8px}
+.mcard.now{box-shadow:0 0 0 3px var(--tt-gold),0 2px 0 var(--tt-edge),0 4px 0 #8C9AAA,0 10px 18px -8px rgba(0,0,0,.55)}
+.tt .diary>.mcard:nth-child(odd){transform:rotate(-.35deg)}.tt .diary>.mcard:nth-child(even){transform:rotate(.3deg)}
+@media (max-width:520px){.tt{border-radius:0;margin-inline:-12px;padding:12px}.mcard{padding:14px 14px 12px 66px}.mcard .ci{left:10px;width:44px;padding-right:10px}.mcard .ci b{font-size:18px}.tt .gauges .g .top b{width:40px;height:40px;font-size:14px}}
+@media (prefers-reduced-motion:reduce){.tt .nb:active,.tt .more:active{transform:none}}
+.tt .gauges .g .meter,.tt .gauges .g [role=meter],.tt .gauges .g progress{display:none}
+.mcard .ci small{white-space:nowrap;font-size:11.5px}
+
+/* ---------- Layer 2c: retro skin (opt-in: <body data-layer="game" data-skin="retro">) ----------
+   Pixel chrome only: frames, block bars, the ► cursor and short labels in a pixel font.
+   Event text, lesson text and amounts stay in the plain font at full size. */
+[data-skin="retro"]{
+  --rt-bg:#0E1A2B;--rt-panel:#182A42;--rt-panel-2:#11203A;--rt-frame:#2C4466;--rt-text:#E8EEF6;--rt-muted:#A7B6C9;
+  --rt-gold:#F5C518;--rt-good:#5FD39A;--rt-bad:#FF8A78;
+  --rt-pixel:'Silkscreen','IBM Plex Sans KR','Apple SD Gothic Neo','PingFang SC','Noto Sans SC',monospace;
+}
+/* stepped pixel corners: a 2px frame drawn with shadows, no border-radius */
+[data-skin="retro"] .tt{background:var(--rt-bg);background-image:none;border-radius:0;color:var(--rt-text);
+  box-shadow:0 0 0 4px var(--rt-frame)}
+[data-skin="retro"] .tt .who,[data-skin="retro"] .tt .prog,[data-skin="retro"] .tt .mcard,[data-skin="retro"] .tt .gauges .g{
+  background:var(--rt-panel);color:var(--rt-text);border-radius:0;transform:none;
+  box-shadow:0 0 0 2px var(--rt-frame),4px 4px 0 2px #08111D}
+[data-skin="retro"] .tt .who h1,[data-skin="retro"] .tt .cash b,[data-skin="retro"] .mcard .hl,[data-skin="retro"] .mcard .ci b,[data-skin="retro"] .mcard details li{color:var(--rt-text)}
+[data-skin="retro"] .tt .who .sub,[data-skin="retro"] .tt .prog .pt,[data-skin="retro"] .mcard .ci small,[data-skin="retro"] .mcard summary{color:var(--rt-muted)}
+[data-skin="retro"] .tt .cash span,[data-skin="retro"] .tt .gauges .gl,[data-skin="retro"] .tt .gauges .gs,[data-skin="retro"] .mcard .tag,[data-skin="retro"] .mcard .ci b,[data-skin="retro"] .tt .prog .pt{
+  font-family:var(--rt-pixel);letter-spacing:.04em}
+[data-skin="retro"] .tt .cash b{color:var(--rt-gold);font-size:22px}
+[data-skin="retro"] .ava{border-radius:0;box-shadow:0 0 0 2px #08111D,0 0 0 4px var(--rt-gold)}
+/* stats: label + number on one line, segmented block bar underneath */
+[data-skin="retro"] .tt .gauges .g{text-align:left;padding:8px 10px}
+[data-skin="retro"] .tt .gauges .g .top{flex-direction:row;justify-content:space-between;align-items:baseline}
+[data-skin="retro"] .tt .gauges .g .top b{order:0;width:auto;height:auto;background:none;box-shadow:none;color:var(--rt-text);font:700 15px var(--font-sans)}
+[data-skin="retro"] .tt .gauges .g .meter{display:block;height:10px;background:#0B1626;border-radius:0;margin-top:6px;overflow:hidden}
+[data-skin="retro"] .tt .gauges .g .meter i{display:block;height:100%;border-radius:0;
+  -webkit-mask:repeating-linear-gradient(90deg,#000 0 8px,transparent 8px 10px);mask:repeating-linear-gradient(90deg,#000 0 8px,transparent 8px 10px)}
+/* board track becomes pixel blocks */
+[data-skin="retro"] .tt .ticks i{border-radius:0;background:#22344F;box-shadow:none}
+[data-skin="retro"] .tt .ticks i.done{background:#7FB2F0}
+[data-skin="retro"] .tt .ticks i.cur{background:var(--rt-gold);box-shadow:0 0 0 2px var(--rt-bg),0 0 0 3px var(--rt-gold)}
+/* month cards: pixel frame, gold frame + ► cursor on the current month */
+[data-skin="retro"] .mcard .ci{border-right-color:var(--rt-frame)}
+[data-skin="retro"] .mcard .tag{font-size:12px}
+[data-skin="retro"] .mcard .tag::before{border-radius:0;width:8px;height:8px}
+[data-skin="retro"] .mcard .tag.k-good{color:var(--rt-good)}[data-skin="retro"] .mcard .tag.k-bad{color:var(--rt-bad)}[data-skin="retro"] .mcard .tag.k-big{color:var(--rt-gold)}
+[data-skin="retro"] .mcard .tag.k-good::before{background:var(--rt-good)}[data-skin="retro"] .mcard .tag.k-bad::before{background:var(--rt-bad)}[data-skin="retro"] .mcard .tag.k-big::before{background:var(--rt-gold);box-shadow:none}
+[data-skin="retro"] .mcard .price{background:var(--rt-panel-2);color:var(--rt-text);border:2px solid var(--rt-frame);border-radius:0;transform:none}
+[data-skin="retro"] .mcard details{border-top:2px dotted var(--rt-frame)}
+[data-skin="retro"] .mcard details li{border-bottom-color:#22344F}
+[data-skin="retro"] .mcard.now{box-shadow:0 0 0 3px var(--rt-gold),4px 4px 0 3px #08111D}
+[data-skin="retro"] .mcard.now::before{content:"►";position:absolute;left:-22px;top:18px;color:var(--rt-gold);font-size:16px;line-height:1;animation:rt-blink 1s steps(1) infinite}
+@keyframes rt-blink{50%{opacity:0}}
+/* game buttons: flat pixel blocks that press down */
+[data-skin="retro"] .tt .nb,[data-skin="retro"] .tt .more{border-radius:0;font-family:var(--rt-pixel);letter-spacing:.04em;box-shadow:0 0 0 2px #08111D,0 4px 0 2px #A57C00}
+[data-skin="retro"] .tt .pips{color:var(--rt-muted)}
+[data-skin="retro"] .tt .pips i{border-radius:0}
+@media (max-width:520px){[data-skin="retro"] .tt{box-shadow:none}[data-skin="retro"] .mcard.now::before{left:-12px;font-size:12px}}
+@media (prefers-reduced-motion:reduce){[data-skin="retro"] .mcard.now::before{animation:none}}
+[data-skin="retro"] .tt .prog .pt b{color:var(--rt-gold)}
+@media (max-width:520px){
+  [data-skin="retro"] .tt .gauges .g{padding:7px 6px}
+  [data-skin="retro"] .tt .gauges .g .top{flex-direction:column;align-items:flex-start;gap:2px}
+  [data-skin="retro"] .tt .gauges .gl,[data-skin="retro"] .tt .gauges .gs{font-size:9.5px;letter-spacing:0}
+  [data-skin="retro"] .tt .prog .pt{font-size:11px;letter-spacing:0}
+}
+/* numbers never use the pixel font */
+[data-skin="retro"] .tt .prog .pt{font-family:var(--font-sans);letter-spacing:0;font-size:13px}
+[data-skin="retro"] .tt .nb b,[data-skin="retro"] .tt .more b{font-family:var(--font-sans);letter-spacing:0}
+[data-skin="retro"] .tt .gauges .gl,[data-skin="retro"] .tt .gauges .gs{color:#C3CFDD}
+[data-skin="retro"] .tt .gauges .gl{display:none}[data-skin="retro"] .tt .gauges .gs{display:inline;font-size:11px;letter-spacing:.02em}
+[data-skin="retro"] .mcard .tag{color:#C3CFDD}
+
+/* ---------- Layer 2d: retro skin for the whole game page ----------
+   Remap the game page's own color/font variables so every tab, pop-up and the bottom bar follow,
+   then square everything off and add pixel frames. */
+body[data-skin="retro"]{
+  --bg:#0E1A2B;--surface:#182A42;--surface-2:#11203A;--ink:#E8EEF6;--muted:#A7B6C9;--line:#2C4466;
+  --kelp:#7FB2F0;--kelp-ink:#0B1626;--gold:#F5C518;--gold-ink:#231B00;--sea:#7FB2F0;--coral:#FF8A78;--good:#5FD39A;--warn:#F2B84B;
+  --pink:#FF8A78;--mint:#1F4A3A;--sky:#22344F;--paper:#182A42;--paper-ink:#E8EEF6;
+  --hp:#E2574C;--joy:#F5C518;--iq:#7FB2F0;--soc:#4CBF7F;
+  --display:var(--font-sans);--body:var(--font-sans);--mono:var(--font-sans);
+  --shadow:none;--shadow-soft:none;
+  background:#0E1A2B;color:#E8EEF6;color-scheme:dark}
+body[data-skin="retro"] #app *,body[data-skin="retro"] .dock *,body[data-skin="retro"] .ov *,body[data-skin="retro"] .sitebar *{border-radius:0!important}
+/* headings stay plain and bold; small labels go pixel */
+body[data-skin="retro"] h1,body[data-skin="retro"] h2,body[data-skin="retro"] h3{font-family:var(--font-sans);font-weight:700;letter-spacing:-.01em}
+body[data-skin="retro"] .kicker,body[data-skin="retro"] .sheet .where,body[data-skin="retro"] .sitebar a{font-family:var(--rt-pixel);letter-spacing:.04em;font-size:12px}
+body[data-skin="retro"] .sitebar a{color:var(--rt-gold)}
+/* panels and tab headers get the pixel frame */
+body[data-skin="retro"] .panel,body[data-skin="retro"] .thead,body[data-skin="retro"] .goal{border:0;box-shadow:0 0 0 2px var(--rt-frame),4px 4px 0 2px #08111D}
+body[data-skin="retro"] .thead .back,body[data-skin="retro"] .rbtn,body[data-skin="retro"] .avbtn{box-shadow:0 0 0 2px var(--rt-frame);background:var(--rt-panel-2);color:var(--rt-text)}
+body[data-skin="retro"] .ava small{background:var(--rt-frame);color:var(--rt-text)}
+/* bottom bar: a pixel control strip */
+body[data-skin="retro"] .dock{background:#0B1626;border-top:4px solid var(--rt-frame)}
+body[data-skin="retro"] .dock button{color:var(--rt-muted);font-family:var(--rt-pixel);font-size:10px;letter-spacing:.02em;padding:6px 2px 4px;position:relative}
+body[data-skin="retro"] .dock button .px{width:22px;height:22px;display:block}
+body[data-skin="retro"] .dock button.on{color:var(--rt-gold);background:transparent;box-shadow:inset 0 0 0 2px var(--rt-gold)}
+body[data-skin="retro"] .dock button.on::before{content:"►";position:absolute;left:3px;top:8px;font-size:10px;color:var(--rt-gold)}
+body[data-skin="retro"] .dock .age{background:var(--rt-gold);color:#231B00;height:66px;margin-top:-24px;box-shadow:0 0 0 3px #08111D,0 6px 0 3px #A57C00;font-family:var(--rt-pixel);font-size:11px}
+body[data-skin="retro"] .dock .age b{font:700 26px/1 var(--font-sans)}
+body[data-skin="retro"] .dock .age:active{transform:translateY(3px);box-shadow:0 0 0 3px #08111D,0 3px 0 3px #A57C00}
+/* pop-ups: a framed dialog box; event text and choices stay plain and full size */
+body[data-skin="retro"] .ov{background:rgba(4,9,16,.7)}
+body[data-skin="retro"] .sheet{background:var(--rt-panel);color:var(--rt-text);box-shadow:0 0 0 4px var(--rt-gold),0 0 0 8px #08111D;animation:none}
+body[data-skin="retro"] .sheet h2{font-size:22px;color:var(--rt-text)}
+body[data-skin="retro"] .sheet .where{color:var(--rt-gold)}
+body[data-skin="retro"] .opt{background:var(--rt-panel-2);border:0;box-shadow:0 0 0 2px var(--rt-frame);padding:12px 14px 12px 30px;position:relative}
+body[data-skin="retro"] .opt:hover,body[data-skin="retro"] .opt:focus-visible{box-shadow:0 0 0 2px var(--rt-gold);outline:0}
+body[data-skin="retro"] .opt:hover::before,body[data-skin="retro"] .opt:focus-visible::before{content:"►";position:absolute;left:10px;top:50%;transform:translateY(-50%);color:var(--rt-gold);font-size:12px}
+body[data-skin="retro"] .opt .t{font-size:16px}
+body[data-skin="retro"] .btn{box-shadow:0 0 0 2px #08111D,0 4px 0 2px #A57C00}
+body[data-skin="retro"] footer{color:var(--rt-muted)}
+@media (prefers-reduced-motion:reduce){body[data-skin="retro"] .dock .age:active{transform:none}}
+body[data-skin="retro"] .dock,body[data-skin="retro"] .dock .in{border-radius:0!important}
+@media (max-width:520px){body[data-skin="retro"] .dock button{font-family:var(--font-sans);font-size:10.5px;font-weight:700;letter-spacing:0}
+  body[data-skin="retro"] .dock button.on::before{display:none}}
+@media (max-width:400px){body[data-skin="retro"] .dock button{font-size:9.5px}}
+
+/* ---------- Layer 2e: retro skin, "Santa Cruz dusk" pixel art (assets/game) ----------
+   Title card: the outdoor scene sits on top and all text goes below it on a solid panel (no text on art).
+   Event pop-ups: 64px scene strip on top, wood 9-slice frame, flat navy panel, plain-font text at full size. */
+body[data-skin="retro"] .hero{display:block;min-height:0!important;background:#172338;color:#EEF2F7;
+  box-shadow:0 0 0 2px var(--rt-frame),4px 4px 0 2px #08111D}
+body[data-skin="retro"] .hero canvas,body[data-skin="retro"] .hero .slug{display:none}
+body[data-skin="retro"] .hero::before{content:"";display:block;aspect-ratio:392/224;border-bottom:4px solid #1A1410;
+  background:url(game/slug-idle.png) 70% 92%/23.5% auto no-repeat,url(game/scene-outdoor-wide.png) center/cover;
+  image-rendering:pixelated;animation:rt-slug-idle 1.4s steps(1) infinite}
+@keyframes rt-slug-idle{0%,100%{background-position:70% 92%,center}50%{background-position:70% 90%,center}}
+body[data-skin="retro"] .hero .in{padding:16px 18px 20px;gap:8px}
+body[data-skin="retro"] .hero h1{font-family:var(--font-sans);font-weight:700;font-size:clamp(32px,9vw,44px);line-height:1.05;color:#EEF2F7}
+body[data-skin="retro"] .hero h1 span{color:#F2C230}
+body[data-skin="retro"] .hero p{color:#C9D4E2;font-size:16px;line-height:1.5}
+
+body[data-skin="retro"] .sheet{background:#172338;color:#EEF2F7;box-shadow:0 8px 0 #08111D;padding:12px 14px 16px;
+  border:16px solid transparent;border-image:url(game/frame-9slice.png) 8 fill/16px stretch;image-rendering:pixelated}
+body[data-skin="retro"] .sheet p{color:#EEF2F7;font-size:16px;line-height:1.5}
+body[data-skin="retro"] .sheet .muted{color:#C9D4E2}
+body[data-skin="retro"] .scene-strip{height:64px;flex:none;margin:-12px -14px 0;border-bottom:4px solid #1A1410;
+  background:center/cover no-repeat;image-rendering:pixelated}
+body[data-skin="retro"] .scene-strip.outdoor{background-image:url(game/scene-outdoor-strip.png)}
+body[data-skin="retro"] .scene-strip.indoor{background-image:url(game/scene-indoor-strip.png)}
+body[data-skin="retro"] .opt{background:#1C2A42;box-shadow:0 0 0 2px #34496B;min-height:52px;padding:12px 14px 12px 30px;color:#EEF2F7}
+body[data-skin="retro"] .opt .s{color:#C9D4E2}
+body[data-skin="retro"] .opt .tag{color:#FF9A86;font:600 15px var(--font-sans);letter-spacing:0}
+body[data-skin="retro"] .opt:hover,body[data-skin="retro"] .opt:focus-visible,body[data-skin="retro"] .opt:active{box-shadow:0 0 0 2px #F2C230;outline:0}
+body[data-skin="retro"] .opt:hover::before,body[data-skin="retro"] .opt:focus-visible::before,body[data-skin="retro"] .opt:active::before{
+  content:"";left:10px;top:50%;width:11px;height:17px;transform:translateY(-50%);background:url(game/cursor.png) 0 0/11px 17px;image-rendering:pixelated}
+body[data-skin="retro"] .opt[aria-disabled="true"]:hover,body[data-skin="retro"] .opt[aria-disabled="true"]:focus-visible{box-shadow:0 0 0 2px #34496B}
+body[data-skin="retro"] .opt[aria-disabled="true"]::before{display:none}
+
+body[data-skin="retro"] .dock button .pxi{width:32px;height:32px;display:block;image-rendering:pixelated}
+@media (prefers-reduced-motion:reduce){body[data-skin="retro"] .hero::before{animation:none}}
+/* phones: give each tab at least 44px of width (7 slots in 375px) */
+@media (max-width:420px){body[data-skin="retro"] .dock{left:4px;right:4px;padding:6px 4px 4px}
+  body[data-skin="retro"] .dock .in{grid-template-columns:repeat(3,minmax(0,1fr)) 64px repeat(3,minmax(0,1fr));gap:0}}
+/* choices you can't take: keep text readable (no opacity fade); show it with a darker panel and dashed border instead */
+body[data-skin="retro"] .opt[aria-disabled="true"]{opacity:1;background:#121C2E;box-shadow:none;outline:2px dashed #34496B;outline-offset:-2px}
+body[data-skin="retro"] .opt[aria-disabled="true"] .t,body[data-skin="retro"] .opt[aria-disabled="true"] .s{color:#A7B6C9}
+/* more event scenes: library/classroom, downtown Santa Cruz, beach/boardwalk */
+body[data-skin="retro"] .scene-strip.library{background-image:url(game/scene-library-strip.png)}
+body[data-skin="retro"] .scene-strip.downtown{background-image:url(game/scene-downtown-strip.png)}
+body[data-skin="retro"] .scene-strip.beach{background-image:url(game/scene-beach-strip.png)}
+/* long location lines read better in the plain font; the pixel font stays for short tags */
+body[data-skin="retro"] .sheet .where.long{font:600 13px/1.4 var(--font-sans);letter-spacing:.02em}
+/* build-your-slug avatar: stacked 46x48 pixel layers */
+body[data-skin="retro"] .pslug{position:relative;display:inline-block;width:46px;height:48px;flex-shrink:0;background:#172338}
+body[data-skin="retro"] .pslug img{position:absolute;inset:0;width:100%;height:100%;image-rendering:pixelated}
+body[data-skin="retro"] .pslug.pfa{width:46px;height:48px;box-shadow:0 0 0 2px #34496B}
+body[data-skin="retro"] .pslug.big{width:138px;height:144px;box-shadow:0 0 0 2px #34496B}
+body[data-skin="retro"] .slugmaker{display:flex;gap:16px;align-items:flex-start;flex-wrap:wrap}
+body[data-skin="retro"] .smrows{display:flex;flex-direction:column;gap:10px;flex:1;min-width:200px}
+body[data-skin="retro"] .smrow .seg{margin-top:4px}
+body[data-skin="retro"] .slugmaker .chip,body[data-skin="retro"] .slugmaker .swatch{min-height:44px;min-width:44px}
+body[data-skin="retro"] .ava.has-slug{background:#172338;overflow:hidden;font-size:0}
+body[data-skin="retro"] .ava.has-slug .pslug{width:46px;height:48px;background:none;margin-top:2px}
+body[data-skin="retro"] .ava.has-slug small{font-size:11px}
+/* slug maker scroll wheels: ◄ value ► (pixel cursor arrows, 48px tap targets) */
+body[data-skin="retro"] .wheel{display:flex;align-items:stretch;margin-top:4px;box-shadow:0 0 0 2px #34496B;background:#1C2A42;max-width:280px}
+body[data-skin="retro"] .wbtn{all:unset;box-sizing:border-box;cursor:pointer;width:48px;min-height:48px;flex:none;
+  background:url(game/cursor.png) center/11px 17px no-repeat;image-rendering:pixelated}
+body[data-skin="retro"] .wbtn.prev{transform:scaleX(-1)}
+body[data-skin="retro"] .wbtn:hover,body[data-skin="retro"] .wbtn:focus-visible{background-color:#26385A;outline:2px solid #F2C230;outline-offset:-2px}
+body[data-skin="retro"] .wv{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;font:600 16px/1.2 var(--font-sans);color:#EEF2F7;text-align:center}
+body[data-skin="retro"] .wv small{font-size:12px;font-weight:400;color:#C9D4E2;margin-top:2px}
+body[data-skin="retro"] .wv .sw{display:inline-block;width:12px;height:12px;margin-right:6px;vertical-align:-1px;box-shadow:0 0 0 2px #1A1410}
+/* no light page background showing under the bottom bar (short pages, phone overscroll) */
+:root:has(body[data-skin="retro"]){background:#0E1A2B}
+body[data-skin="retro"]{min-height:100vh;min-height:100dvh}
+
+/* ---------- Layer 2f: retro consistency pass ----------
+   One card style (flat navy, one 2px border), the wood frame only on the player card and pop-ups,
+   one button system, a light page title bar, 44px+ targets, 12px+ text. */
+body[data-skin="retro"]{--rt-card:#172338;--rt-choice:#1C2A42;--rt-ring:#34496B}
+/* .tt is only a style scope now: no extra frame or padding around the page */
+body[data-skin="retro"] .tt{box-shadow:none;background:none;padding:0;margin-inline:0;gap:14px}
+/* player card: wood frame, flat contents */
+body[data-skin="retro"] .hudframe{border:12px solid transparent;border-image:url(game/frame-9slice.png) 8 fill/12px stretch;image-rendering:pixelated;
+  background:var(--rt-card);display:flex;flex-direction:column;gap:12px;padding:4px 2px 2px}
+body[data-skin="retro"] .hudframe .who,body[data-skin="retro"] .hudframe .prog{background:none;box-shadow:none;border:0;padding:0}
+body[data-skin="retro"] .hudframe .gauges .g{background:#0F1A2C;box-shadow:none;border:0}
+body[data-skin="retro"] .hudframe .gauges{margin:0}
+/* every other card: flat navy with one border */
+body[data-skin="retro"] .panel,body[data-skin="retro"] .goal,body[data-skin="retro"] .tt .mcard,body[data-skin="retro"] .tt .prog{
+  background:var(--rt-card);border:2px solid var(--rt-ring);box-shadow:none}
+body[data-skin="retro"] .tt .mcard.now{border-color:var(--rt-gold);box-shadow:none}
+body[data-skin="retro"] .panel{padding:16px;gap:10px}
+body[data-skin="retro"] .panel h3{font-size:19px;display:flex;align-items:center;gap:8px}
+/* page title bar: no box; back button, then title and one line */
+body[data-skin="retro"] .thead{box-shadow:none;background:none;border:0;padding:4px 0 0;align-items:center;gap:14px}
+body[data-skin="retro"] .thead h2{font-size:23px;line-height:1.15}
+body[data-skin="retro"] .thead p{font-size:14px;color:var(--rt-muted);margin-top:2px}
+body[data-skin="retro"] .thead .back,body[data-skin="retro"] .rbtn{width:48px;height:48px;flex-shrink:0;box-shadow:none;border:2px solid var(--rt-ring);background:var(--rt-choice);color:var(--rt-text);font-size:20px}
+body[data-skin="retro"] .thead .back:hover,body[data-skin="retro"] .thead .back:focus-visible,body[data-skin="retro"] .rbtn:hover,body[data-skin="retro"] .rbtn:focus-visible{border-color:var(--rt-gold);outline:0}
+/* buttons: gold = the main action, navy = everything else; gold ring on hover/focus, like event choices */
+body[data-skin="retro"] .btn,body[data-skin="retro"] .btn.ghost,body[data-skin="retro"] .btn.sm{background:var(--rt-choice);color:var(--rt-text);border:2px solid var(--rt-ring);
+  box-shadow:none;min-height:48px;padding:10px 16px;font-size:15px;font-weight:700}
+body[data-skin="retro"] .btn.gold{background:var(--rt-gold);color:#231B00;border-color:#08111D;box-shadow:0 4px 0 #A57C00}
+body[data-skin="retro"] .btn:hover,body[data-skin="retro"] .btn:focus-visible{border-color:var(--rt-gold);outline:0}
+body[data-skin="retro"] .btn.gold:hover,body[data-skin="retro"] .btn.gold:focus-visible{border-color:#FFF3C4}
+body[data-skin="retro"] .btn:active{transform:translateY(2px)}
+body[data-skin="retro"] .btn[disabled],body[data-skin="retro"] .btn[aria-disabled="true"]{background:#121C2E;color:var(--rt-muted);border-style:dashed;opacity:1;box-shadow:none}
+/* chips and filters: navy; selected = gold ring + gold text */
+body[data-skin="retro"] .chip{background:var(--rt-choice);color:var(--rt-text);border:2px solid var(--rt-ring);box-shadow:none;min-height:44px;display:inline-flex;align-items:center;font-weight:700}
+body[data-skin="retro"] .chip.on{background:var(--rt-choice);color:var(--rt-gold);border-color:var(--rt-gold);box-shadow:none}
+body[data-skin="retro"] .chip:focus-visible{border-color:var(--rt-gold);outline:0}
+/* the filter row scrolls: fade the right edge so it looks scrollable */
+body[data-skin="retro"] .cats{-webkit-mask:linear-gradient(90deg,#000 85%,transparent);mask:linear-gradient(90deg,#000 85%,transparent);padding-right:24px}
+body[data-skin="retro"] .tile{min-width:0}
+/* pixel icons in headings instead of emoji */
+body[data-skin="retro"] .pxh{width:20px;height:20px;image-rendering:pixelated;flex-shrink:0;vertical-align:-3px;margin-right:6px}
+/* study effort: six pixel blocks */
+body[data-skin="retro"] .blocks{display:grid;grid-template-columns:repeat(6,1fr);gap:4px}
+body[data-skin="retro"] .blocks i{height:14px;background:#0B1626;border:2px solid var(--rt-ring)}
+body[data-skin="retro"] .blocks i.on{background:var(--rt-gold);border-color:#A57C00}
+/* touch targets and smallest text */
+body[data-skin="retro"] .tt .nb{min-height:44px}
+body[data-skin="retro"] .cash{min-width:56px;min-height:48px}
+body[data-skin="retro"] .tt .gauges .gs{font-size:12px}
+@media (max-width:400px){body[data-skin="retro"] .dock button{font-size:10.5px;letter-spacing:-.01em}}
+/* only weights 400/600/700 are loaded */
+body[data-skin="retro"] .btn,body[data-skin="retro"] .chip,body[data-skin="retro"] .mono,body[data-skin="retro"] .big,body[data-skin="retro"] .rbtn{font-weight:700}
+@media (prefers-reduced-motion:reduce){body[data-skin="retro"] .btn:active{transform:none}}
+/* stat labels: plain font on phones so HEALTH / STRESS never clip */
+@media (max-width:520px){body[data-skin="retro"] .tt .gauges .gs{font:600 12px var(--font-sans);letter-spacing:0}}
+body[data-skin="retro"] .tt .hudframe .prog{background:none;border:0;box-shadow:none;padding:2px 0 0;border-top:2px solid var(--rt-ring);padding-top:10px}
+body[data-skin="retro"] .tt .nb{box-sizing:border-box;padding-block:6px}
+body[data-skin="retro"] #app small:not(.ava small),body[data-skin="retro"] #app .small{font-size:12px}
+
+/* ---------- Layer 3: retro design spec (docs/retro-design-spec.md) ----------
+   Six sizes (32/23/19/16/14/12), weights 400/600/700, Silkscreen only for the short labels listed in the spec.
+   Last layer on purpose: it settles every size, weight and color the earlier layers left inconsistent. */
+body[data-skin="retro"]{
+  --t-display:700 32px/1.1 var(--font-sans);--t-title:700 23px/1.2 var(--font-sans);--t-heading:700 19px/1.3 var(--font-sans);
+  --t-body:400 16px/1.5 var(--font-sans);--t-small:400 14px/1.45 var(--font-sans);--t-micro:600 12px/1.3 var(--font-sans);
+  --t-pixel:400 12px/1.3 var(--rt-pixel);
+  --c-bg:#0E1A2B;--c-card:#172338;--c-raised:#1C2A42;--c-inset:#0F1A2C;--c-ring:#34496B;--c-text:#EEF2F7;--c-muted:#A7B6C9;
+  --c-gold:#F5C518;--c-gold-ink:#231B00;--c-gold-edge:#A57C00;--c-good:#5FD39A;--c-bad:#FF8A78;
+  --kelp:#1C2A42;--kelp-ink:#EEF2F7;--sea:#EEF2F7}
+body[data-skin="retro"] #app,body[data-skin="retro"] .ov,body[data-skin="retro"] .dock{font:var(--t-body);color:var(--c-text);letter-spacing:0}
+body[data-skin="retro"] #app *,body[data-skin="retro"] .ov *,body[data-skin="retro"] .dock *{letter-spacing:0}
+body[data-skin="retro"] b,body[data-skin="retro"] strong{font-weight:700}
+
+/* --- display: one hero number or title-card heading per screen --- */
+body[data-skin="retro"] .hero h1,body[data-skin="retro"] .nw,body[data-skin="retro"] .sc,body[data-skin="retro"] .lbbig{font:var(--t-display);font-variant-numeric:tabular-nums}
+body[data-skin="retro"] .sc{color:var(--c-gold)}
+body[data-skin="retro"] .lbbig{color:var(--c-text)}
+body[data-skin="retro"] .lbbig span,body[data-skin="retro"] .sc span{font:600 14px/1 var(--font-sans);color:var(--c-muted)}
+/* --- title: page, pop-up and section titles, player name, bank --- */
+body[data-skin="retro"] #app h2,body[data-skin="retro"] .sheet h2,body[data-skin="retro"] .lcard h2,body[data-skin="retro"] .who h1,body[data-skin="retro"] .thead h2{font:var(--t-title);color:var(--c-text)}
+body[data-skin="retro"] .tt .cash b,body[data-skin="retro"] .big2,body[data-skin="retro"] .dock .age b{font:var(--t-title);font-variant-numeric:tabular-nums}
+/* --- heading: card titles and card-header amounts --- */
+body[data-skin="retro"] #app h3,body[data-skin="retro"] .sheet h3:not(.hsec),body[data-skin="retro"] .ph .mono,body[data-skin="retro"] .headline,body[data-skin="retro"] .lbrank b,body[data-skin="retro"] .rbin{font:var(--t-heading);color:inherit}
+body[data-skin="retro"] #app h3{color:var(--c-text)}
+/* --- body: sentences, rows, buttons, choices, names --- */
+body[data-skin="retro"] .kv,body[data-skin="retro"] .kv span,body[data-skin="retro"] .kv b,body[data-skin="retro"] .fc,body[data-skin="retro"] .sheet p,body[data-skin="retro"] .lcard p,
+body[data-skin="retro"] .mcard li span,body[data-skin="retro"] .mcard li b,body[data-skin="retro"] .bl span,body[data-skin="retro"] .hero p,body[data-skin="retro"] #app li,body[data-skin="retro"] .rgrp span,body[data-skin="retro"] .sc~*{font-size:16px;line-height:1.5}
+body[data-skin="retro"] .kv b,body[data-skin="retro"] .kv .mono,body[data-skin="retro"] .bl .mono,body[data-skin="retro"] .mcard li b,body[data-skin="retro"] .opt .tag{font-weight:600;font-variant-numeric:tabular-nums}
+body[data-skin="retro"] .mcard .hl{font:600 16px/1.45 var(--font-sans)}
+body[data-skin="retro"] .big{font:600 16px/1.45 var(--font-sans);color:var(--c-text)}
+body[data-skin="retro"] .pi b,body[data-skin="retro"] .tile .tn,body[data-skin="retro"] .opt .t,body[data-skin="retro"] .mode b,body[data-skin="retro"] .pfrow b{font:700 16px/1.35 var(--font-sans)}
+body[data-skin="retro"] .opt .tag{font-size:16px}
+body[data-skin="retro"] .btn,body[data-skin="retro"] .btn.sm,body[data-skin="retro"] .btn.big{font:700 16px/1.25 var(--font-sans)}
+body[data-skin="retro"] .hero p a{font-weight:600;color:var(--c-gold)}
+/* --- small: hints, subtitles, details, chips, labels --- */
+body[data-skin="retro"] .hint,body[data-skin="retro"] .note,body[data-skin="retro"] .sub,body[data-skin="retro"] .muted,body[data-skin="retro"] .opt .s,body[data-skin="retro"] .thead p,
+body[data-skin="retro"] .mode span,body[data-skin="retro"] #app .small,body[data-skin="retro"] #app small,body[data-skin="retro"] .pips span,body[data-skin="retro"] .prog .pt,body[data-skin="retro"] .mcard summary,body[data-skin="retro"] .mcard .ci small{font:var(--t-small)}
+body[data-skin="retro"] .sub,body[data-skin="retro"] .muted,body[data-skin="retro"] .hint,body[data-skin="retro"] .note,body[data-skin="retro"] .opt .s,body[data-skin="retro"] .mcard .ci small{color:var(--c-muted)}
+body[data-skin="retro"] .pips span,body[data-skin="retro"] .prog .pt,body[data-skin="retro"] .mcard summary{font-weight:600}
+body[data-skin="retro"] .chip,body[data-skin="retro"] .colb,body[data-skin="retro"] .fxc,body[data-skin="retro"] .fxc b,body[data-skin="retro"] .chip small,body[data-skin="retro"] .nb b,body[data-skin="retro"] .tt .gauges .gs,body[data-skin="retro"] .tt .gauges .gl{font:600 14px/1.3 var(--font-sans)}
+body[data-skin="retro"] .chip small{color:var(--c-muted);margin-left:6px}
+/* labels: kickers that aren't on a title card, sheet section heads */
+body[data-skin="retro"] .kicker,body[data-skin="retro"] .sheet .hsec{font:600 14px/1.3 var(--font-sans);text-transform:none;color:var(--c-muted)}
+body[data-skin="retro"] .kicker b{font-weight:700}
+/* --- micro --- */
+body[data-skin="retro"] .credit,body[data-skin="retro"] .credit b,body[data-skin="retro"] .ava small,body[data-skin="retro"] .wv small{font:var(--t-micro)}
+body[data-skin="retro"] .credit{font-weight:400;color:var(--c-muted)}
+body[data-skin="retro"] .dock button,body[data-skin="retro"] .dock button span{font:var(--t-micro);letter-spacing:-.01em}
+/* --- Silkscreen: only the labels on the spec's list --- */
+body[data-skin="retro"] .hero .kicker,body[data-skin="retro"] .tt .cash span,body[data-skin="retro"] .dock .age,body[data-skin="retro"] .mcard .tag,body[data-skin="retro"] .mcard .ci b,body[data-skin="retro"] .tt .nb{
+  font:var(--t-pixel);letter-spacing:.04em;text-transform:uppercase}
+body[data-skin="retro"] .hero .kicker{color:var(--c-gold)!important}
+body[data-skin="retro"] .tt .nb b{font:600 14px/1 var(--font-sans);letter-spacing:0;text-transform:none}
+body[data-skin="retro"] .mcard .ci b{font-size:12px}
+/* event place line: plain, gold, small */
+body[data-skin="retro"] .sheet .where,body[data-skin="retro"] .sheet .where.long{font:600 14px/1.4 var(--font-sans);letter-spacing:0;text-transform:none;color:var(--c-gold)}
+
+/* --- selection and choice states: one look --- */
+body[data-skin="retro"] .colb{background:var(--c-raised);border:2px solid var(--c-ring);color:var(--c-text);min-height:44px;display:grid;place-items:center}
+body[data-skin="retro"] .colb.on{background:var(--c-raised);border-color:var(--c-gold);color:var(--c-gold)}
+body[data-skin="retro"] .colb:focus-visible{border-color:var(--c-gold);outline:0}
+body[data-skin="retro"] .mode{background:var(--c-raised);border:2px solid var(--c-ring);box-shadow:none;position:relative;padding:14px 16px 14px 32px}
+body[data-skin="retro"] .mode.on{background:var(--c-raised);border-color:var(--c-gold);box-shadow:none}
+body[data-skin="retro"] .mode.on::before,body[data-skin="retro"] .mode:focus-visible::before{content:"►";position:absolute;left:12px;top:16px;color:var(--c-gold);font-size:12px}
+body[data-skin="retro"] .mode:focus-visible{outline:0;border-color:var(--c-gold)}
+body[data-skin="retro"] .opt.right{box-shadow:0 0 0 2px var(--c-good)}body[data-skin="retro"] .opt.wrong{box-shadow:0 0 0 2px var(--c-bad)}
+/* lesson card sits inside the wood frame: no second box */
+body[data-skin="retro"] .lcard{background:none;border:0;padding:0;box-shadow:none;animation:none}
+/* emoji icons in chrome: gone in retro (pixel icons replace headings' emoji) */
+body[data-skin="retro"] .ti,body[data-skin="retro"] .mi,body[data-skin="retro"] .lic{display:none}
+/* people: letter avatars in palette colors */
+body[data-skin="retro"] .pav{font:700 16px/1 var(--font-sans);background:var(--c-inset)!important;color:var(--c-text)!important;box-shadow:inset 0 0 0 2px var(--c-ring)}
+/* graduation stars: gold glyphs on the type scale */
+body[data-skin="retro"] .stars{font:400 23px/1 var(--font-sans);letter-spacing:4px;color:var(--c-gold)}
+/* links that act as buttons */
+body[data-skin="retro"] .more,body[data-skin="retro"] .rlink{font:600 14px/1.3 var(--font-sans);min-height:44px;display:inline-flex;align-items:center;color:var(--c-text);text-transform:none}
+body[data-skin="retro"] .mcard summary{min-height:44px;display:flex;align-items:center}
+body[data-skin="retro"] .sitebar a{min-height:44px;display:inline-flex;align-items:center}
+/* the Diary month column fits its label */
+body[data-skin="retro"] .mcard .ci{width:48px}
+/* picker heading row: title takes the line, Manage sits right */
+body[data-skin="retro"] .pphead{align-items:center}
+body[data-skin="retro"] .pphead h2{flex:1}
+@media (max-width:520px){body[data-skin="retro"] .mcard{padding-left:72px}body[data-skin="retro"] .mcard .ci{width:48px}}
+/* spec stragglers (older rules with higher specificity) */
+body[data-skin="retro"] .tt .prog .pt,body[data-skin="retro"] .tt .prog .pt span,body[data-skin="retro"] .tt .prog .pt b{font:600 14px/1.3 var(--font-sans)}
+body[data-skin="retro"] .tt .prog .pt b{color:var(--c-gold)}
+body[data-skin="retro"] .tt .gauges .g .top b{font:700 16px/1.2 var(--font-sans)}
+body[data-skin="retro"] .thead .back,body[data-skin="retro"] .tt .rbtn,body[data-skin="retro"] .rbtn{font:700 19px/1 var(--font-sans)}
+body[data-skin="retro"] .btn.ghost,body[data-skin="retro"] .btn.gold,body[data-skin="retro"] .btn.sm.ghost,body[data-skin="retro"] .btns .btn{font:700 16px/1.25 var(--font-sans)}
+body[data-skin="retro"] .hero .in p,body[data-skin="retro"] .hero .in p a{font-size:16px;line-height:1.5}
+body[data-skin="retro"] .sheet li,body[data-skin="retro"] .sheet div>span,body[data-skin="retro"] #app div>span:not([class]){font-size:inherit}
+body[data-skin="retro"] .sheet li{font-size:16px}
+body[data-skin="retro"] #app .mono{font:700 19px/1.3 var(--font-sans);font-variant-numeric:tabular-nums}
+body[data-skin="retro"] #app .kv .mono,body[data-skin="retro"] #app .kv span,body[data-skin="retro"] #app .bl .mono,body[data-skin="retro"] #app .rbbar .mono{font:600 16px/1.5 var(--font-sans)}
+body[data-skin="retro"] #app .kv span:first-child{font-weight:400}
+body[data-skin="retro"] #app .hint .mono,body[data-skin="retro"] #app .rbbar .mono{font-size:14px}
+body[data-skin="retro"] .goal span,body[data-skin="retro"] .sheet b{font-size:inherit}
+body[data-skin="retro"] .mode small{font:var(--t-small);color:var(--c-muted)}
+body[data-skin="retro"] footer .more,body[data-skin="retro"] .sitebar ~ * footer .more{font:600 14px/1.3 var(--font-sans)}
+/* title-card kicker: plain gold label (it often holds numbers, e.g. "Class of 2030") */
+body[data-skin="retro"] .hero .kicker{font:600 14px/1.3 var(--font-sans);letter-spacing:0;text-transform:none}
+body[data-skin="retro"] .hero .in p[style]{font-size:16px!important;opacity:1!important}
+body[data-skin="retro"] .how b{font:700 16px/1.35 var(--font-sans)}
+body[data-skin="retro"] .how span{font:var(--t-small);color:var(--c-muted)}
+body[data-skin="retro"] #app .bl span,body[data-skin="retro"] #app .goal span,body[data-skin="retro"] #app .turn b{font-size:16px}
+body[data-skin="retro"] #app .goal span{font-weight:600}
+body[data-skin="retro"] .nbc summary{min-height:44px;display:flex;align-items:center}
+body[data-skin="retro"] .dock button,body[data-skin="retro"] .dock button span{letter-spacing:-.03em;white-space:nowrap;overflow:visible}
+body[data-skin="retro"] #app .how span{font-size:14px!important;line-height:1.45}
+body[data-skin="retro"] #app .bl span{font-size:16px!important}
+body[data-skin="retro"] #app .goal span{font-size:16px!important}
+body[data-skin="retro"] .noico{grid-template-columns:1fr!important}
+body[data-skin="retro"] .sheet b .pxh,body[data-skin="retro"] .sheet b>.pxh{width:16px;height:16px;vertical-align:-2px}
+body[data-skin="retro"] #app .opt .tag{color:var(--c-gold)}
+/* detail rows (.kv.small) are one step down from main rows, labels and amounts alike */
+body[data-skin="retro"] #app .kv.small,body[data-skin="retro"] #app .kv.small span,body[data-skin="retro"] #app .kv.small .mono,body[data-skin="retro"] #app .kv.small b{font-size:14px!important;line-height:1.45}
+/* range sliders: pixel track, gold square thumb */
+body[data-skin="retro"] input[type=range]{-webkit-appearance:none;appearance:none;background:transparent;height:44px;width:100%}
+body[data-skin="retro"] input[type=range]::-webkit-slider-runnable-track{height:8px;background:var(--c-inset);box-shadow:inset 0 0 0 2px var(--c-ring)}
+body[data-skin="retro"] input[type=range]::-moz-range-track{height:8px;background:var(--c-inset);border:2px solid var(--c-ring)}
+body[data-skin="retro"] input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:20px;height:20px;margin-top:-6px;background:var(--c-gold);border:2px solid #08111D;border-radius:0}
+body[data-skin="retro"] input[type=range]::-moz-range-thumb{width:16px;height:16px;background:var(--c-gold);border:2px solid #08111D;border-radius:0}
+body[data-skin="retro"] input[type=range]:focus-visible{outline:2px solid var(--c-gold);outline-offset:2px}
+body[data-skin="retro"] .tfx .fxc{max-width:100%;white-space:normal;overflow-wrap:anywhere;box-sizing:border-box}
+body[data-skin="retro"] .tile{min-width:0;overflow:hidden}
+body[data-skin="retro"] .tfx .fxc{overflow-wrap:normal;flex-wrap:wrap;column-gap:6px}
+/* unavailable activities: same disabled look as buttons, full contrast */
+body[data-skin="retro"] .tile[aria-disabled="true"]{opacity:1;background:#121C2E;border-style:dashed}
+body[data-skin="retro"] .tile[aria-disabled="true"] .tn{color:var(--c-muted)}
+/* graduation score: the one framed card on the summary */
+body[data-skin="retro"] .panel:has(.sc){border:12px solid transparent;border-image:url(game/frame-9slice.png) 8 fill/12px stretch;image-rendering:pixelated;background:var(--c-card)}
+/* hero scene: 20% shorter (sky cropped, ground kept). The slug (::before, 46x40 sprite at 2 scene px) crawls
+   across in 60s; the pixel slime trail (::after, game/slime-trail.png) is uncovered behind it with clip-path.
+   Both start 17s in, so the slug is already on screen with a trail when the page opens. */
+body[data-skin="retro"] .hero::before{aspect-ratio:392/179;
+  background:url(game/slug-idle.png) -31% 88.4%/23.5% auto no-repeat,url(game/scene-outdoor-wide.png) center bottom/cover no-repeat;
+  animation:rt-crawl 60s linear -17s infinite}
+body[data-skin="retro"] .hero::after{content:"";position:absolute;left:0;top:0;width:100%;aspect-ratio:392/179;pointer-events:none;
+  background:url(game/slime-trail.png) 0 0/100% 100% no-repeat;image-rendering:pixelated;
+  clip-path:inset(0 100% 0 0);animation:rt-slime 60s linear -17s infinite}
+@keyframes rt-crawl{0%{background-position:-31% 88.4%,center bottom}16%{background-position:-2.6% 88.4%,center bottom}
+  92%,100%{background-position:131% 88.4%,center bottom}}
+/* trail end = slug's left edge + 20 scene px (where its sole meets the ground) */
+@keyframes rt-slime{0%,13.7%{clip-path:inset(0 100% 0 0)}88%,100%{clip-path:inset(0 0 0 0)}}
+@media (prefers-reduced-motion:reduce){body[data-skin="retro"] .hero::before{animation:none;background-position:70% 88.4%,center bottom}
+  body[data-skin="retro"] .hero::after{animation:none;clip-path:inset(0 41.4% 0 0)}}
+/* activity tiles: 16px pixel icon shown at 2x above the name */
+body[data-skin="retro"] .tile .ti{display:block!important;width:32px;height:32px;margin-bottom:8px}
+body[data-skin="retro"] .tile .ti img{width:32px;height:32px;display:block;image-rendering:pixelated}
+body[data-skin="retro"] .tile[aria-disabled="true"] .ti img{opacity:.6}
+/* people: each person's slug at 1x */
+body[data-skin="retro"] .pav.has-slug{width:46px;height:48px;padding:0;box-shadow:inset 0 0 0 2px var(--c-ring)}
+body[data-skin="retro"] .pav.has-slug .pslug{background:none}
+
+/* ---------- Layer 2f: Slug Freshman top bar and aid check (body.sf, retro only) ----------
+   Feedback: Slug College's top card felt cluttered (10+ framed pieces, 260px tall on a phone).
+   Here one quiet card holds three rows: who + bank, the 12 months, five stats without boxes.
+   Restart moved into the menu. Spacing uses 4 / 8 / 12 / 16 only. */
+body.sf[data-skin="retro"] .hudframe{padding:4px 4px 2px}
+body.sf .sfhud{display:grid;gap:12px}
+body.sf .sfr1{display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;gap:12px}
+body.sf .sfr1 .avbtn{display:block;width:48px;height:48px;padding:0}
+body.sf[data-skin="retro"] .sfr1 .ava.has-slug{width:48px;height:48px}
+body.sf .sfwho h1{margin:0;font:700 18px/1.2 var(--font-sans);color:var(--rt-text);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+body.sf .sfwho p{margin:4px 0 0;font-size:13px;line-height:1.2;color:var(--rt-muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+body.sf .sfbank{all:unset;cursor:pointer;display:grid;justify-items:end;gap:4px;min-height:44px;align-content:center;padding-left:8px}
+body.sf .sfbank:focus-visible{outline:3px solid var(--rt-gold);outline-offset:2px}
+body.sf .sfbank span{font:400 10px/1 var(--rt-pixel);letter-spacing:.08em;color:var(--rt-muted);text-transform:uppercase}
+body.sf .sfbank b{font:700 22px/1 var(--font-sans);color:var(--rt-gold);font-variant-numeric:tabular-nums}
+body.sf .sfbank b.bad{color:var(--rt-bad)}
+/* the year as one timeline bar: 12 cells, the gaps between them are the ticks */
+body.sf .sftl{display:grid;gap:12px}
+body.sf .sftrack{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:2px;padding:2px;background:#08111D}
+body.sf .sftrack i{position:relative;display:block;height:10px;background:#22344F}
+body.sf .sftrack i.done{background:#7FB2F0}
+body.sf .sftrack i.cur{background:var(--rt-gold)}
+body.sf .sftrack i.aid::after{content:"";position:absolute;left:50%;bottom:-10px;width:4px;height:4px;margin-left:-2px;background:var(--rt-gold)}
+body.sf .sfcap{display:flex;justify-content:space-between;gap:8px;font-size:12px;line-height:1;color:var(--rt-muted)}
+body.sf .sfcap span:nth-child(2){color:#C3CFDD}
+body.sf .sfcap em{font-style:normal;font-size:8px;vertical-align:2px;color:var(--rt-gold)}
+/* stats: label, number and a thin bar; no boxes */
+body.sf .sfstats{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px;padding-top:12px;border-top:2px solid var(--rt-frame)}
+body.sf .sfs{display:grid;grid-template-columns:1fr auto;align-items:baseline;row-gap:4px;min-width:0}
+body.sf .sfl{font-size:12px;color:#C3CFDD;white-space:nowrap}
+body.sf .sfs b{font:700 15px/1 var(--font-sans);color:var(--rt-text);font-variant-numeric:tabular-nums}
+body.sf .sfs.low b{color:var(--rt-bad)}
+body.sf .sfb{grid-column:1/-1;position:relative;display:block;height:8px;background:#0B1626}
+body.sf .sfb i{display:block;height:100%}
+/* tick marks every 10 points, like Slug College's block meters */
+body.sf .sfb::after{content:"";position:absolute;inset:0;background:repeating-linear-gradient(90deg,transparent 0 calc(10% - 2px),var(--rt-panel) calc(10% - 2px) 10%)}
+/* actions and lessons share one row */
+body.sf .sfact{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:nowrap}
+body.sf .sfact .pips span{white-space:nowrap}
+body.sf[data-skin="retro"] .sfact .nb{padding:8px 12px;font-size:11px;white-space:nowrap}
+@media (max-width:480px){
+  body.sf .sfstats{gap:8px}
+  body.sf .sfs{grid-template-columns:1fr}
+  body.sf .sfl{font-size:11px}
+}
+/* aid check pop-up */
+body.sf .gapm{margin:12px 0;padding:12px;background:var(--rt-panel-2);box-shadow:0 0 0 2px var(--rt-frame)}
+body.sf .gapt{display:flex;justify-content:space-between;align-items:baseline;gap:12px}
+body.sf .gapt span{font:400 11px/1 var(--rt-pixel);letter-spacing:.06em;color:var(--rt-muted);text-transform:uppercase}
+body.sf .gapt b{font:700 24px/1 var(--font-sans);font-variant-numeric:tabular-nums}
+body.sf .gapt b.bad{color:var(--rt-bad)} body.sf .gapt b.good{color:var(--rt-good)}
+body.sf .gapbar{height:8px;margin-top:8px;background:#0B1626}
+body.sf .gapbar i{display:block;height:100%;background:var(--rt-bad);transition:width .3s}
+body.sf .gaplast{margin:0 0 12px;padding:8px 12px;background:#132540;border-left:4px solid var(--rt-gold);font-size:15px}
+body.sf .gapopts>summary{list-style:none;cursor:pointer;display:block;text-align:center;padding:12px 16px;min-height:44px;background:var(--rt-gold);color:#231B00;font-weight:700;box-shadow:0 0 0 2px #08111D,0 4px 0 2px #A57C00;margin:4px 2px 12px}
+body.sf .gapopts>summary::-webkit-details-marker,body.sf .gopt>summary::-webkit-details-marker{display:none}
+body.sf .gapopts>summary:focus-visible,body.sf .gopt>summary:focus-visible{outline:3px solid var(--rt-text);outline-offset:3px}
+body.sf .gaphint{font-size:15px;margin:0 0 12px}
+body.sf .gopt{margin:0 2px 8px;background:var(--rt-panel);box-shadow:0 0 0 2px var(--rt-frame)}
+body.sf .gopt>summary{list-style:none;cursor:pointer;display:grid;grid-template-columns:20px minmax(0,1fr) auto;align-items:center;gap:8px 12px;padding:12px;min-height:44px;font-weight:600;font-size:15px}
+body.sf .gopt>summary::after{content:"+";grid-column:3;grid-row:1;justify-self:end;font:700 16px var(--font-sans);color:var(--rt-muted)}
+body.sf .gopt[open]>summary::after{content:"−"}
+body.sf .gopt .gtag{grid-column:2;justify-self:start;font:400 10px/1 var(--rt-pixel);letter-spacing:.04em;padding:4px 6px;background:#22344F;color:var(--rt-muted)}
+body.sf .gopt .gtag.pick{background:var(--rt-gold);color:#231B00}
+body.sf .gopt[open]>summary{background:#1E3352}
+body.sf .gopt.done>summary .gt{color:var(--rt-muted)}
+body.sf .gn{font:700 12px/1 var(--rt-pixel);color:var(--rt-gold)}
+body.sf .gopt>p{margin:12px 12px 0;font-size:15px}
+body.sf .gopt .gg,body.sf .gopt .gw{font-size:14px;color:var(--rt-muted)}
+body.sf .gopt .gg b,body.sf .gopt .gw b{color:var(--rt-text)}
+body.sf .gbtns{display:flex;flex-wrap:wrap;gap:8px;padding:12px}
+body.sf .gbtns .btn.off{background:var(--rt-panel-2);color:var(--rt-muted);box-shadow:inset 0 0 0 2px var(--rt-frame);cursor:default}
+body.sf .gapfoot{font-size:13px;color:var(--rt-muted);margin:12px 2px 4px}
+/* Ready for year 2 checklist */
+body.sf .rchk{display:grid;grid-template-columns:28px 1fr;gap:12px;padding:12px 0;border-top:2px solid var(--rt-frame)}
+body.sf .rchk:first-of-type{border-top:0}
+body.sf .rmk{display:grid;place-items:center;width:28px;height:28px;font-weight:700}
+body.sf .rchk.ok .rmk{background:var(--rt-good);color:#062014}
+body.sf .rchk.no .rmk{background:#3A2230;color:var(--rt-bad);box-shadow:inset 0 0 0 2px var(--rt-bad)}
+body.sf .rchk p{margin:4px 0 0}
+body.sf .rst{font:400 10px var(--rt-pixel);letter-spacing:.04em;color:var(--rt-muted);text-transform:uppercase}
+@media (prefers-reduced-motion:reduce){body.sf .gapbar i{transition:none}}
+
+/* ---------- Layer 2f: Slug Freshman brief updates (body.sf) ----------
+   Opening (fall bill day and the starting budget), bill split, big-gap note,
+   next month's plan, year 2 steps and what-if. Spacing 4 / 8 / 12 / 16. */
+body.sf .sfsrc{margin:8px 0 12px;padding:8px 12px;background:var(--rt-panel-2);box-shadow:0 0 0 2px var(--rt-frame)}
+body.sf .sfh{margin:16px 0 4px;font:700 16px/1.3 var(--font-sans);color:var(--rt-text)}
+/* tuition: the out-of-state note matches the fine print under each box */
+body.sf .rgrp .seg+.hint{display:block;margin-top:8px;font-size:12px;line-height:1.4}
+/* fall bill day: all buttons on one row; text wraps inside each button on a phone */
+body.sf .btns.sfrow{display:grid;grid-auto-flow:column;grid-auto-columns:1fr;gap:8px}
+body.sf .btns.sfrow .btn{min-width:0;width:100%;padding:8px;font-size:14px;line-height:1.2;white-space:normal;text-align:center}
+body.sf #r-major{font:inherit;font-size:16px;min-height:48px;padding:10px 12px;border-radius:14px;border:1.5px solid var(--line);background:var(--surface);color:var(--ink);width:100%}
+body.sf .sfh span{display:block;margin-top:2px;font:400 13px/1.3 var(--font-sans);color:var(--rt-muted)}
+body.sf .sfbud .sfsrc{margin:4px 0 8px}
+body.sf .sftot{margin-top:4px;padding-top:8px;border-top:2px solid var(--rt-frame);font-weight:700}
+body.sf .sftot .mono{white-space:nowrap}
+body.sf .sfbl{margin:12px 0 0;padding:12px;font-size:14px;line-height:1.45;background:var(--rt-panel-2);box-shadow:0 0 0 2px var(--rt-frame),inset 4px 0 0 var(--rt-good)}
+body.sf .sfbl.warn{box-shadow:0 0 0 2px var(--rt-frame),inset 4px 0 0 var(--rt-gold)}
+body.sf .sfbl.bad{box-shadow:0 0 0 2px var(--rt-frame),inset 4px 0 0 var(--rt-bad)}
+body.sf .sfbl b{display:block;margin-bottom:4px}
+body.sf .sftip,body.sf .sfbig{margin:12px 0;padding:12px;background:var(--rt-panel-2);box-shadow:0 0 0 2px var(--rt-frame)}
+body.sf .sftip>b,body.sf .sfbig>b{display:block;margin-bottom:4px}
+body.sf .sftip p,body.sf .sfbig p{margin:0;font-size:14px;line-height:1.45}
+body.sf .sfbig{box-shadow:0 0 0 2px var(--rt-gold)}
+body.sf .sfsplit{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:12px 0}
+body.sf .sfsplit>div{display:grid;gap:4px;padding:12px;background:var(--rt-panel-2);box-shadow:0 0 0 2px var(--rt-frame)}
+body.sf .sfsplit small{font:400 10px/1.2 var(--rt-pixel);letter-spacing:.04em;text-transform:uppercase;color:var(--rt-muted)}
+body.sf .sfsplit b{font-size:20px;color:var(--rt-text)}
+body.sf .sfsplit span{font-size:13px;line-height:1.35;color:var(--rt-muted)}
+body.sf .sfplan .field{margin:12px 0 0}
+body.sf .sfplan .seg{flex-wrap:wrap}
+body.sf .sfsteps ol{margin:8px 0 12px;padding-left:24px;display:grid;gap:8px}
+body.sf .sfsteps li{line-height:1.45}
+body.sf .sfwins{margin:4px 0 8px;color:var(--rt-good)}
+body.sf .sfwhat .wf{display:grid;grid-template-columns:1fr auto;gap:12px;align-items:center;padding:12px 0;border-top:2px solid var(--rt-frame)}
+body.sf .sfwhat .wf b{display:block}
+body.sf .sfwhat .wf .mono{text-align:right;font-weight:700}
+body.sf .sfwhat .wf small{display:block;font:400 10px/1.2 var(--rt-pixel);letter-spacing:.04em;color:var(--rt-muted);text-transform:uppercase;margin-top:4px}
+body.sf .fxc.need{background:#3A2A12;color:var(--rt-gold)}
+@media (max-width:380px){body.sf .sfsplit{grid-template-columns:1fr}}
+body.sf .sfsrc .kv span:last-child{white-space:nowrap}
+/* Slug Freshman: quarterly and monthly budget, the form's two sections and the yearly helper */
+body.sf .sfper{margin-top:12px;padding-top:10px;border-top:2px solid var(--line)}
+body.sf .sfper small{display:block;font-size:12px;font-weight:400;color:var(--muted);line-height:1.35;margin-top:2px}
+body.sf .rgrp h3.sfh{display:block}
+body.sf .rgrp h3.sfh span{display:block;font-size:12px;font-weight:400;color:var(--muted);margin-top:2px}
+body.sf details.yh{margin-top:12px;padding:10px 12px;border:2px solid var(--line)}
+body.sf details.yh summary{cursor:pointer;font-weight:600;font-size:14px;color:var(--gold)}
+body.sf details.yh .seg{margin-top:8px}
+body.sf .rsum h4.snaph{margin:10px 0 6px;font-size:14px;font-weight:600;color:var(--muted)}
+body.sf .rsum h4.snaph:first-child{margin-top:0}
+body.sf .rgrp .rmeal{margin:4px 0 12px}
+body.sf .rsum .rbtot b{white-space:nowrap;font-size:clamp(15px,4.4vw,20px)}
+/* Slug Freshman: real numbers in three steps */
+body.sf .rsteps{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin:4px 0 14px}
+body.sf .rsteps>*{display:flex;flex-direction:column;align-items:flex-start;gap:4px;padding:8px 6px 0;border:0;border-top:4px solid var(--line);background:none;color:var(--muted);font:inherit;font-size:12px;line-height:1.25;text-align:left}
+body.sf .rsteps i{font-style:normal;font-weight:700;font-size:12px}
+body.sf .rsteps .cur{border-top-color:var(--gold);color:var(--ink);font-weight:600}
+body.sf .rsteps .done{border-top-color:var(--good);color:var(--ink);cursor:pointer}
+body.sf .rnav{display:grid;grid-template-columns:auto 1fr;gap:8px;align-items:stretch}
+body.sf .rship{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:10px 0;border-bottom:1px solid var(--line)}
+body.sf .rship small{display:block;font-size:12px;font-weight:400;color:var(--muted)}
+body.sf .nw.good{color:var(--good)}
+body.sf .opt .tag.up{color:var(--good)}
+/* Slug Freshman: game menu */
+body.sf .mhead{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:14px}
+body.sf .mhead h2{margin:0}
+body.sf .mhead .btn{width:auto;min-height:44px;padding:0 16px}
+body.sf .mgrp{margin-bottom:14px}
+body.sf .mlab{font-size:12px;font-weight:600;color:var(--muted);margin:0 0 6px;text-transform:none;letter-spacing:0}
+body.sf .mgrp .opts{gap:0}
+body.sf .opt.mrow{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:48px;padding:10px 14px 10px 30px;margin:0 0 2px}
+body.sf .mend{font-weight:700;color:var(--gold)}
+body.sf .mtog{flex:none;width:40px;height:22px;background:#0B1626;box-shadow:inset 0 0 0 2px var(--line);position:relative}
+body.sf .mtog::after{content:"";position:absolute;top:4px;left:4px;width:14px;height:14px;background:var(--muted)}
+body.sf .mtog.on{background:var(--good)}
+body.sf .mtog.on::after{left:22px;background:#0B1626}
+body.sf .mrestart{display:block;width:100%;min-height:44px;margin-top:18px;padding:10px;background:none;border:0;border-top:1px solid var(--line);color:#FF9A86;font:600 14px var(--font-sans);cursor:pointer}
+body.sf .lowed{display:flex;flex-direction:column;align-items:flex-end;line-height:1.15}
+body.sf .lowed small{font-size:12px;font-weight:400;color:var(--muted)}
+/* Slug Freshman: end survey */
+body.sf .svintro{color:var(--muted);margin:4px 0 6px}
+body.sf .svq2{margin:6px 0 4px}
+body.sf .svsub{font-weight:600;margin:14px 0 0}
+body.sf .svopts{display:grid;gap:8px;margin:10px 0 12px}
+body.sf .svo{width:100%;min-height:48px;justify-content:flex-start;text-align:left}
+body.sf .svpanel .btn[disabled]{opacity:.45;cursor:not-allowed}
+body.sf .svnav{margin-top:10px}
+body.sf .svopts.sv5{grid-template-columns:repeat(5,1fr);gap:4px}
+body.sf .svopts.sv5 .svo{min-height:48px;padding:6px 2px;justify-content:center;text-align:center;font-size:12px;line-height:1.2}
